@@ -218,6 +218,56 @@ def semi_infinite_step(x, t, alpha: float, T0: float, Ts: float):
     return Ts + (T0 - Ts) * np.vectorize(math.erf)(x / (2 * math.sqrt(alpha * t)))
 
 
+# --- wave equation -----------------------------------------------------------------------------------
+
+
+def wave_standing_mode(x, t, L: float = 1.0, c: float = 1.0, mode: int = 1):
+    """Standing mode of u_tt = c^2 u_xx on [0, L] with fixed ends u(0, t) = u(L, t) = 0:
+
+        u(x, t) = sin(mode pi x / L) cos(mode pi c t / L),  u(x, 0) = sin(mode pi x / L),  u_t(x, 0) = 0.
+
+    Source: Strauss, Partial Differential Equations, ch. 2.
+    """
+    if not (math.isfinite(L) and L > 0):
+        raise ValueError(f"domain length L must be positive and finite, not {L}")
+    if not (math.isfinite(c) and c > 0):
+        raise ValueError(f"wave speed c must be positive and finite, not {c}")
+    if not isinstance(mode, int) or isinstance(mode, bool) or mode < 1:
+        raise ValueError(f"mode must be a positive integer, not {mode}")
+    k = mode * np.pi / L
+    return np.sin(k * np.asarray(x, dtype=float)) * np.cos(k * c * np.asarray(t, dtype=float))
+
+
+def wave_dalembert(x, t, f, g=None, c: float = 1.0, nodes: int = 32):
+    """d'Alembert's solution of u_tt = c^2 u_xx on the whole line for u(x, 0) = f(x), u_t(x, 0) = g(x):
+
+        u(x, t) = (f(x - c t) + f(x + c t)) / 2 + (1 / (2 c)) integral_{x - c t}^{x + c t} g(s) ds.
+
+    The velocity integral is evaluated with Gauss-Legendre quadrature (exact for smooth g).
+    Source: Strauss, Partial Differential Equations, ch. 2.
+    """
+    if not (math.isfinite(c) and c > 0):
+        raise ValueError(f"wave speed c must be positive and finite, not {c}")
+    if not isinstance(nodes, int) or isinstance(nodes, bool) or nodes < 1:
+        raise ValueError(f"nodes must be a positive integer, not {nodes}")
+    x_arr, t_arr = np.broadcast_arrays(np.asarray(x, dtype=float), np.asarray(t, dtype=float))
+    scalar = np.ndim(x) == 0 and np.ndim(t) == 0
+    xm = x_arr - c * t_arr
+    xp = x_arr + c * t_arr
+    u = 0.5 * (np.asarray(f(xm), dtype=float) + np.asarray(f(xp), dtype=float))
+    if g is not None:
+        xi, w = np.polynomial.legendre.leggauss(nodes)
+        mid = 0.5 * (xm + xp)
+        half = 0.5 * (xp - xm)
+        s = mid[..., None] + half[..., None] * xi
+        gs = np.asarray(g(s), dtype=float)
+        integral = half * np.tensordot(gs, w, axes=([-1], [0]))
+        u = u + integral / (2.0 * c)
+    if scalar:
+        return float(u)
+    return u
+
+
 # --- mechanics ---------------------------------------------------------------------------------------
 
 
@@ -463,6 +513,8 @@ REFERENCES = {
     "periodic_heat_mode_law": "exact periodic stochastic heat-mode mean and variance",
     "advection_diffusion_gaussian": "moving, spreading Gaussian",
     "semi_infinite_step": "semi-infinite solid with a temperature step (erfc)",
+    "wave_standing_mode": "1D wave equation standing mode sin(n pi x / L) cos(n pi c t / L) on [0, L]",
+    "wave_dalembert": "1D wave equation d'Alembert solution on the whole line for initial displacement f and velocity g",
     "double_pendulum_acc": "double pendulum angular accelerations (th1, w1, th2, w2 order)",
     "double_pendulum_energy": "double pendulum total energy",
     "cantilever_tip": "cantilever tip deflection and slope under an end load",
