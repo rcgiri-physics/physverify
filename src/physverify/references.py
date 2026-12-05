@@ -311,6 +311,62 @@ def driven_damped_oscillator(
     return x, v
 
 
+def kepler_orbit(t, a: float = 1.0, e: float = 0.0, gm: float = 1.0, t0: float = 0.0):
+    """Exact position and velocity (pos, vel) of a bound planar Kepler orbit at time t.
+
+    Starts at periapsis on the +x-axis at t = t0: r(t0) = (a(1 - e), 0),
+    v(t0) = (0, sqrt(gm (1 + e) / (a (1 - e)))). Solves Kepler's equation
+    M = E - e sin E by Newton's method for eccentricity 0 <= e < 1.
+    Returns (pos, vel) with shape (2,) for scalar t or (*t.shape, 2) for array t.
+    Source: Murray and Dermott, Solar System Dynamics (1999), ch. 2.
+    """
+    if not (math.isfinite(a) and a > 0):
+        raise ValueError(f"semi-major axis a must be positive and finite, not {a}")
+    if not (math.isfinite(e) and 0.0 <= e < 1.0):
+        raise ValueError(f"bound Kepler orbit requires 0 <= e < 1, not {e}")
+    if not (math.isfinite(gm) and gm > 0):
+        raise ValueError(f"gravitational parameter gm must be positive and finite, not {gm}")
+
+    scalar = np.ndim(t) == 0
+    t_arr = np.asarray(t, dtype=float)
+    n = math.sqrt(gm / a**3)
+    M = (n * (t_arr - t0) + np.pi) % (2.0 * np.pi) - np.pi
+
+    if e == 0.0:
+        E = M.copy()
+    else:
+        if e >= 0.8:
+            # f(E) = E - e sin E - M is convex on [0, pi] with f(pi) >= 0,
+            # so starting at sign(M) * pi guarantees monotone Newton convergence even near periapsis.
+            E = np.where(M == 0.0, 0.0, np.where(M > 0.0, np.pi, -np.pi))
+        else:
+            E = M + e * np.sin(M)
+        for _ in range(50):
+            f = E - e * np.sin(E) - M
+            df = 1.0 - e * np.cos(E)
+            dE = f / df
+            E = E - dE
+            if np.max(np.abs(dE)) <= 1e-14:
+                break
+
+    cos_e = np.cos(E)
+    sin_e = np.sin(E)
+    beta = math.sqrt(1.0 - e * e)
+    r = a * (1.0 - e * cos_e)
+    factor = math.sqrt(gm * a) / r
+
+    x = a * (cos_e - e)
+    y = a * beta * sin_e
+    vx = -factor * sin_e
+    vy = factor * beta * cos_e
+
+    pos = np.stack([x, y], axis=-1)
+    vel = np.stack([vx, vy], axis=-1)
+    if scalar:
+        return pos.reshape(2), vel.reshape(2)
+    return pos, vel
+
+
 # --- quantum mechanics -------------------------------------------------------------------------------
 
 
@@ -467,6 +523,7 @@ REFERENCES = {
     "double_pendulum_energy": "double pendulum total energy",
     "cantilever_tip": "cantilever tip deflection and slope under an end load",
     "driven_damped_oscillator": "driven, damped harmonic oscillator x(t) and x'(t) (underdamped, 0 <= zeta < 1)",
+    "kepler_orbit": "bound planar Kepler orbit position and velocity (0 <= e < 1) via Kepler's equation",
     "infinite_well_energy": "infinite square well levels",
     "barrier_transmission": "square-barrier transmission",
     "tfim_open_ground_energy": "open transverse-field Ising chain ground energy (free fermions)",
