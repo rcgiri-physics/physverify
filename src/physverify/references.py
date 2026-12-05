@@ -73,8 +73,20 @@ def geometric_brownian_motion(t, w, x0: float = 1.0, mu: float = 0.0, sigma: flo
 
     w is W(t), one Brownian value per path, with W(0) = 0.
     See Kloeden and Platen, Numerical Solution of Stochastic Differential Equations (1992).
+
+    x0 * exp(z) is formed with _ldexp_exp, so exp(z) never under- or overflows
+    before x0 is applied (issue #168): 1e300 * exp(-800) is 3.67e-48, not 0.
+    sigma**2 is formed with NumPy floats, so a huge sigma gives inf instead of
+    OverflowError: sigma = 1e160 gives a path of 0 at t = 1, w = 0, not a crash.
     """
-    return x0 * np.exp((mu - 0.5 * sigma**2) * t + sigma * np.asarray(w))
+    w = np.asarray(w, dtype=float)
+    t = np.asarray(t, dtype=float)
+    sigma_f = np.asarray(sigma, dtype=float)
+    with np.errstate(over="ignore", under="ignore", invalid="ignore"):
+        s2 = sigma_f * sigma_f
+        z = (mu - 0.5 * s2) * t + sigma_f * w
+    mx, ex = np.frexp(np.asarray(x0, dtype=float))
+    return _ldexp_exp(mx, ex, z)
 
 
 def ornstein_uhlenbeck_law(x0, theta: float, sigma: float, t):

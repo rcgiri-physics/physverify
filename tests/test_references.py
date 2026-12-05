@@ -353,6 +353,20 @@ def test_gbm_initial_value_and_deterministic_limit():
                                [3 * math.e, 3 * math.e])
 
 
+def test_gbm_has_no_intermediate_overflow_or_underflow():
+    """exp(-800) underflows and sigma = 1e160 overflows a Python float (issue #168)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        # 1e300 * exp(-800), against 50-digit decimal arithmetic.
+        with decimal.localcontext() as ctx:
+            ctx.prec = 50
+            expected = decimal.Decimal(1e300) * decimal.Decimal(-800).exp()
+        got = R.geometric_brownian_motion(800, 0, x0=1e300, mu=-1.0, sigma=0.0)
+        assert got == pytest.approx(float(expected), rel=1e-14)
+        # sigma**2 is inf, not OverflowError, so the exponent is -inf and the path is 0.
+        assert R.geometric_brownian_motion(1.0, 0.0, x0=1.0, mu=0.0, sigma=1e160) == 0.0
+
+
 @pytest.mark.parametrize("theta", [0.0, 1e-18, 1.8])
 def test_ou_one_step_moments_with_standard_real_brownian_noise(theta):
     """One unit-variance Brownian driver, with no spatial or Fourier scaling."""
