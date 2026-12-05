@@ -1,0 +1,3 @@
+v against exact v(T):       FAIL - observed order 1.03 is below the expected 2
+v against exact v(T + h/2): PASS - observed order 2.05 (expected 2)
+v - h/2 a(x) against v(T):  PASS - observed order 2.00 (expected 2)

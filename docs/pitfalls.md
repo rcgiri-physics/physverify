@@ -44,6 +44,20 @@ reading, the check says INCONCLUSIVE rather than PASS.
 
 The fix is to count: `for k in range(n): t = (k + 1) * h`.
 
+## Leapfrog velocities half a step out of sync
+
+Leapfrog keeps positions at whole steps and velocities at half steps. A stored velocity compared with the exact velocity at the time of the positions has an O(h) error, so a correct second-order method looks first order. Compare it with the exact velocity at t + h/2, or first bring it back to t with half a kick, v - h/2 a(x):
+
+```python
+--8<-- "docs/examples/leapfrog_half_step.py"
+```
+
+Output:
+
+```text
+--8<-- "docs/examples/output/leapfrog_half_step.txt"
+```
+
 ## Errors already at round-off
 
 If the coarsest step already gives an error of 1e-13, the error cannot shrink any more and the study reports INCONCLUSIVE or EXACT, not a failure. Use *coarser* steps. The message says when this happened.
