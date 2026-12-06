@@ -1,0 +1,2 @@
+PASS analytic gradient: first derivative agrees with finite differences: 3 cases within tolerance
+FAIL wrong sign: first derivative agrees with finite differences: worst failing case x = 1.05: |difference| = 34.1 (rtol 1e-06, atol 1e-10)
