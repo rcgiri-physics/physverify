@@ -911,3 +911,48 @@ def test_burgers_front_rejects_invalid_inputs(override):
 
 def test_burgers_front_is_listed_by_the_references_command():
     assert "burgers_travelling_front" in R.REFERENCES
+
+
+def test_kdv_single_soliton_residual_shrinks_at_second_order():
+    # u_t + 6 u u_x + u_xxx = 0, by central differences (all second order)
+    x, t, c, x0 = 0.4, 0.3, 2.0, -0.5
+
+    def residual(h):
+        def u(x_, t_):
+            return R.kdv_single_soliton(x_, t_, c, x0)
+
+        u_t = (u(x, t + h) - u(x, t - h)) / (2 * h)
+        u_x = (u(x + h, t) - u(x - h, t)) / (2 * h)
+        u_xxx = (
+            u(x + 2 * h, t) - 2 * u(x + h, t) + 2 * u(x - h, t) - u(x - 2 * h, t)
+        ) / (2 * h**3)
+        return abs(u_t + 6 * u(x, t) * u_x + u_xxx)
+
+    hs = [0.1, 0.05, 0.025, 0.0125]
+    assert check_order(hs, [residual(h) for h in hs], 2.0).ok
+
+
+@pytest.mark.parametrize("c, x0, t", [(2.0, -0.5, 0.3), (0.5, 1.0, 2.0)])
+def test_kdv_single_soliton_peak_is_c_over_2_at_x0_plus_c_t(c, x0, t):
+    assert R.kdv_single_soliton(x0 + c * t, t, c, x0) == pytest.approx(c / 2)
+
+
+@pytest.mark.parametrize(
+    "c, x0",
+    [(0.0, 0.0), (-1.0, 0.0), (np.inf, 0.0), (np.nan, 0.0),
+     (1.0, np.inf), (1.0, -np.inf), (1.0, np.nan)],
+)
+def test_kdv_single_soliton_rejects_invalid_parameters(c, x0):
+    with pytest.raises(ValueError, match="must be"):
+        R.kdv_single_soliton(0.0, 0.0, c, x0)
+
+
+def test_kdv_single_soliton_is_listed():
+    assert "kdv_single_soliton" in R.REFERENCES
+
+
+def test_kdv_single_soliton_wide_grid_does_not_overflow():
+    x = np.linspace(-200.0, 200.0, 801)
+    with np.errstate(over="raise"):
+        values = R.kdv_single_soliton(x, 0.0, 16.0)
+    assert np.all(np.isfinite(values))

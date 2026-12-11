@@ -252,6 +252,27 @@ def burgers_travelling_front(x, t, c: float, a: float, nu: float, x0: float = 0.
     return c - a * np.tanh(a * (x - c * t - x0) / (2 * nu))
 
 
+def kdv_single_soliton(x, t, c: float, x0: float = 0.0):
+    """Single-soliton solution of the Korteweg-de Vries equation on the whole line:
+
+    u(x, t) = (c / 2) sech^2((sqrt(c) / 2) (x - c t - x0)),  c > 0, solves
+    u_t + 6 u u_x + u_xxx = 0. The wave has height c / 2, is centred at
+    x0 + c t, and moves at speed c without changing shape. Source: Drazin and
+    Johnson, Solitons: An Introduction, ch. 2. Used for issue #186.
+    """
+    if not (math.isfinite(c) and c > 0):
+        raise ValueError(f"c must be positive and finite, not {c}")
+    if not math.isfinite(x0):
+        raise ValueError(f"x0 must be finite, not {x0}")
+    z = (math.sqrt(c) / 2.0) * (
+        np.asarray(x, dtype=float) - c * np.asarray(t, dtype=float) - x0
+    )
+    # sech(z) from exp(-|z|): cosh(z)**2 overflows for |z| > 355, far from the crest
+    e = np.exp(-np.abs(z))
+    sech = 2.0 * e / (1.0 + e * e)
+    return (c / 2.0) * sech * sech
+
+
 # --- wave equation -----------------------------------------------------------------------------------
 
 
@@ -648,6 +669,7 @@ REFERENCES = {
     "advection_diffusion_gaussian": "moving, spreading Gaussian",
     "semi_infinite_step": "semi-infinite solid with a temperature step (erfc)",
     "burgers_travelling_front": "viscous Burgers travelling front c - a tanh(a (x - c t - x0) / (2 nu))",
+    "kdv_single_soliton": "KdV single soliton (c/2) sech^2((sqrt(c)/2)(x - c t - x0))",
     "wave_standing_mode": "1D wave equation standing mode sin(n pi x / L) cos(n pi c t / L) on [0, L]",
     "wave_dalembert": "1D wave equation d'Alembert solution on the whole line for initial displacement f and velocity g",
     "double_pendulum_acc": "double pendulum angular accelerations (th1, w1, th2, w2 order)",
