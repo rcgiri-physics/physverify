@@ -13,6 +13,20 @@ If your solver can run `n` fixed steps and accept an extra term on the right-han
 physverify init verify_solver.py --solver mysolver --function integrate --dim 2 --order 4
 ```
 
+## A stepper that accepts only an autonomous right-hand side
+
+Carry time as another state component when an explicit Runge–Kutta stepper
+accepts only `f(y)`. For `y' = y cos(t)`, advance `(y, t)` with derivative
+`(y cos(t), 1)`, then check the first component against `exp(sin(t))`.
+[The runnable example](examples/autonomous_time.py) and its
+[output](examples/output/autonomous_time.txt) show a correct RK4 stepper and a
+mistimed fourth stage.
+
+This equivalence requires consistent stage nodes (the row sums of the
+Runge–Kutta matrix) and the same update rule for both components. A method
+with inconsistent nodes, or a split solver that treats components
+differently, such as an IMEX method, can require a different check.
+
 ## A code with no source-term hook
 
 Wrap it. If the code takes a right-hand-side function, add the source inside a new one:
