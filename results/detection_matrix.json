@@ -254,7 +254,7 @@
    "family": "mms",
    "check": "vacuum/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.036
   },
@@ -264,7 +264,7 @@
    "family": "reference",
    "check": "vacuum/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.025
   },
@@ -274,7 +274,7 @@
    "family": "mms",
    "check": "vacuum/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0557
   },
@@ -284,7 +284,7 @@
    "family": "invariant",
    "check": "vacuum/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0035
   },
@@ -304,7 +304,7 @@
    "family": "mms",
    "check": "vacuum/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0332
   },
@@ -314,7 +314,7 @@
    "family": "reference",
    "check": "vacuum/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0832
   },
@@ -324,7 +324,7 @@
    "family": "invariant",
    "check": "vacuum/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.72 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0029
   },
@@ -344,7 +344,7 @@
    "family": "mms",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0347
   },
@@ -354,7 +354,7 @@
    "family": "reference",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0283
   },
@@ -364,7 +364,7 @@
    "family": "mms",
    "check": "linear/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0354
   },
@@ -384,7 +384,7 @@
    "family": "mms",
    "check": "linear/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0356
   },
@@ -394,7 +394,7 @@
    "family": "reference",
    "check": "linear/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 19.4 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0958
   },
@@ -414,7 +414,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0352
   },
@@ -424,7 +424,7 @@
    "family": "reference",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 15.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 15.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0274
   },
@@ -434,7 +434,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0356
   },
@@ -454,7 +454,7 @@
    "family": "mms",
    "check": "quadratic/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 16.5 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0337
   },
@@ -464,7 +464,7 @@
    "family": "reference",
    "check": "quadratic/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 15.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 15.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0984
   },
@@ -584,7 +584,7 @@
    "family": "mms",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0389 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0389 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0337
   },
@@ -594,7 +594,7 @@
    "family": "reference",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.12 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.12 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0256
   },
@@ -604,7 +604,7 @@
    "family": "mms",
    "check": "linear/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0404 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0404 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0352
   },
@@ -894,7 +894,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.339 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.339 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0349
   },
@@ -904,7 +904,7 @@
    "family": "reference",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.41 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.41 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0278
   },
@@ -914,7 +914,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.347 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.347 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0358
   },
@@ -934,7 +934,7 @@
    "family": "mms",
    "check": "quadratic/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.338 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.338 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.034
   },
@@ -944,7 +944,7 @@
    "family": "reference",
    "check": "quadratic/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.41 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.41 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0974
   },
@@ -1134,7 +1134,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.354 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.354 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0345
   },
@@ -1144,7 +1144,7 @@
    "family": "reference",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.343 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.343 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0272
   },
@@ -1154,7 +1154,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.357 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.357 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0349
   },
@@ -1374,7 +1374,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.000503 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.000503 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0348
   },
@@ -1394,7 +1394,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.000503 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.000503 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0352
   },
@@ -1614,7 +1614,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0471 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0471 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0374
   },
@@ -1624,7 +1624,7 @@
    "family": "reference",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.539 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.539 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0286
   },
@@ -1634,7 +1634,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0474 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0474 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0363
   },
@@ -1664,7 +1664,7 @@
    "family": "reference",
    "check": "quadratic/euler",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.537 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.537 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.1002
   },
@@ -2164,7 +2164,7 @@
    "family": "limit",
    "check": "vacuum/rk4 range",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 182 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 182 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.003
   },
@@ -2554,7 +2554,7 @@
    "family": "mms",
    "check": "vacuum/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.03 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.03 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0333
   },
@@ -2564,7 +2564,7 @@
    "family": "reference",
    "check": "vacuum/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.33 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.33 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0231
   },
@@ -2574,7 +2574,7 @@
    "family": "mms",
    "check": "vacuum/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.03 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.03 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0343
   },
@@ -2604,7 +2604,7 @@
    "family": "mms",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.01 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.01 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0337
   },
@@ -2614,7 +2614,7 @@
    "family": "reference",
    "check": "linear/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.3 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.3 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0259
   },
@@ -2624,7 +2624,7 @@
    "family": "mms",
    "check": "linear/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.01 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.01 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0346
   },
@@ -2644,7 +2644,7 @@
    "family": "mms",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.91 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.91 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0344
   },
@@ -2654,7 +2654,7 @@
    "family": "reference",
    "check": "quadratic/rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.42 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.42 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0273
   },
@@ -2664,7 +2664,7 @@
    "family": "mms",
    "check": "quadratic/rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.91 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.91 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0357
   },
@@ -2894,7 +2894,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0597
   },
@@ -2904,7 +2904,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.247 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.247 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0525
   },
@@ -2914,7 +2914,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0615
   },
@@ -2924,7 +2924,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.00248 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.00248 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0134
   },
@@ -2954,7 +2954,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.46 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.46 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0596
   },
@@ -2964,7 +2964,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0603 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0603 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0539
   },
@@ -2974,7 +2974,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.46 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.46 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0613
   },
@@ -2984,7 +2984,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.00065 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.00065 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0132
   },
@@ -3014,7 +3014,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0594
   },
@@ -3024,7 +3024,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.02 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0523
   },
@@ -3034,7 +3034,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.582 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.062
   },
@@ -3074,7 +3074,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0595
   },
@@ -3084,7 +3084,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.422 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.422 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0523
   },
@@ -3094,7 +3094,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.73 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0611
   },
@@ -3104,7 +3104,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0203 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0203 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.013
   },
@@ -3194,7 +3194,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0884 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0884 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0594
   },
@@ -3204,7 +3204,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0381 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0381 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0519
   },
@@ -3214,7 +3214,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0884 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0884 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0609
   },
@@ -3254,7 +3254,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0596
   },
@@ -3264,7 +3264,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.074 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.074 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0519
   },
@@ -3274,7 +3274,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0129 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0614
   },
@@ -3284,7 +3284,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.000762 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.000762 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.013
   },
@@ -3314,7 +3314,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0599
   },
@@ -3324,7 +3324,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.282 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.282 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0521
   },
@@ -3334,7 +3334,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.905 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0607
   },
@@ -3344,7 +3344,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.00248 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.00248 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0129
   },
@@ -3624,7 +3624,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.073 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.073 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0925
   },
@@ -3634,7 +3634,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.735 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.735 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0626
   },
@@ -3644,7 +3644,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.073 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.073 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0956
   },
@@ -3654,7 +3654,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.557 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.557 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0089
   },
@@ -3684,7 +3684,7 @@
    "family": "limit",
    "check": "orbit closes after one period",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.78 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.78 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0431
   },
@@ -3694,7 +3694,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.612 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.612 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0926
   },
@@ -3704,7 +3704,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.6 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.063
   },
@@ -3714,7 +3714,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.612 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.612 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0959
   },
@@ -3724,7 +3724,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 8.19 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 8.19 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0089
   },
@@ -3744,7 +3744,7 @@
    "family": "invariant",
    "check": "rk4 angular momentum",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.605 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.605 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0088
   },
@@ -3754,7 +3754,7 @@
    "family": "limit",
    "check": "orbit closes after one period",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 16.9 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 16.9 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.043
   },
@@ -3764,7 +3764,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.569 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.569 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0948
   },
@@ -3774,7 +3774,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.19 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.19 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0629
   },
@@ -3784,7 +3784,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.569 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.569 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0966
   },
@@ -3794,7 +3794,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 3.15 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 3.15 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0089
   },
@@ -3814,7 +3814,7 @@
    "family": "invariant",
    "check": "rk4 angular momentum",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.327 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.327 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0089
   },
@@ -3824,7 +3824,7 @@
    "family": "limit",
    "check": "orbit closes after one period",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 14.3 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 14.3 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0441
   },
@@ -3834,7 +3834,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.00909 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.00909 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0926
   },
@@ -3844,7 +3844,7 @@
    "family": "reference",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0322 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0322 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0623
   },
@@ -3854,7 +3854,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.00909 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.00909 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.096
   },
@@ -3864,7 +3864,7 @@
    "family": "invariant",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.019 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.019 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0087
   },
@@ -3894,7 +3894,7 @@
    "family": "limit",
    "check": "orbit closes after one period",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.942 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.942 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0434
   },
@@ -3904,7 +3904,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.16e-06 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.16e-06 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0932
   },
@@ -3924,7 +3924,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 1.16e-06 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 1.16e-06 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.11
   },
@@ -4044,7 +4044,7 @@
    "family": "mms",
    "check": "rk4",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.326 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.326 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0907
   },
@@ -4064,7 +4064,7 @@
    "family": "mms",
    "check": "rk4 (whole trajectory)",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.326 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.326 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.1022
   },
@@ -4244,7 +4244,7 @@
    "family": "mms",
    "check": "FTCS time-only refinement",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0117 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0117 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0395
   },
@@ -4314,7 +4314,7 @@
    "family": "reference",
    "check": "FTCS eigenmode decay",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.128 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.128 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0191
   },
@@ -4484,7 +4484,7 @@
    "family": "mms",
    "check": "FTCS coupled dt ~ dx^2",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 2.24 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 2.24 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.1153
   },
@@ -4494,7 +4494,7 @@
    "family": "mms",
    "check": "FTCS time-only refinement",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.562 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.562 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0412
   },
@@ -4584,7 +4584,7 @@
    "family": "reference",
    "check": "Sod shock tube, density L1",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.0605 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.0605 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.1826
   },
@@ -4604,7 +4604,7 @@
    "family": "reference",
    "check": "acoustic wave about rest, periodic",
    "status": "FAIL",
-   "message": "error does not decrease with resolution (about 0.425 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
+   "message": "error does not decrease with resolution (about 0.425 at the finest level); the error is the same at every resolution, which points to something independent of the step (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), or a reference for a different problem) rather than to the integrator. If the reference is approximate, its error may be the plateau; compare successive resolutions instead (the difference between the runs with N and 2N steps)",
    "predicted_to_flag": true,
    "seconds": 0.0474
   },

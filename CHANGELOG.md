@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **`check_order` hints** (#212). A flat error now also names a missing term in the equations (for example a gyroscopic or a source term) next to a wrong constant.
 - **Benchmark: a seeded bug written by a contributor** (contributed by Daronely; part of #159). Kepler: the two components of the gravitational acceleration are swapped, so the force points along (y, x) instead of (x, y) — the true force mirrored across y = x, pointing along the radius only on the diagonals; energy and angular momentum drift, and every check that evaluates the force sees it. Caught by `mms`, `reference`, `invariant`, `limit` and `patch`, as predicted, and by the plain tests. The benchmark now has 43 bugs, 6 of them from outside contributors.
 - **Benchmark: four seeded bugs written by a contributor** (#201, #202, #204, #205, contributed by Daronely; part of #159). The benchmark now has 42 bugs, 5 of them from outside contributors.
   - Projectile (#201): quadratic drag is applied to each velocity component separately (c vx |vx| and c vy |vy|) instead of along the velocity vector, so the drag no longer points against the velocity; the error plateaus in quadratic-drag mode wherever both components are nonzero, and vacuum and linear modes are untouched.

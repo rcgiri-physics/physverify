@@ -280,3 +280,11 @@ def test_order_near_one_for_high_order_claim_names_grid_convention():
     assert r.status == "FAIL" and "x_j = j*L/n" in r.message
     r = check_order([1 / 50, 1 / 200, 1 / 800], [2.2e-2, 5.4e-3, 1.3e-3], expected=2)
     assert r.status == "FAIL" and "x_j" not in r.message  # claim below 3: order 1 is the usual bug sign, no note
+
+
+def test_flat_error_hint_names_a_missing_term():
+    r = check_order(HS, [1e-3, 1e-3, 1e-3, 1e-3], expected=2)
+    assert r.status == FAIL and "a wrong constant" in r.message
+    assert "a missing term in the equations (for example a gyroscopic or a source term)" in r.message
+    r = check_order(HS, [3.0 * h**2 for h in HS], expected=2)  # clean PASS: no hint
+    assert r.status == PASS and "missing term" not in r.message and "gyroscopic" not in r.message

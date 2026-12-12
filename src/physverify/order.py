@@ -311,8 +311,9 @@ def check_order(
         if len(e_m) >= 3 and e_m.max() / e_m.min() < 1.1:
             # seen in a real MD code: one pair crossing an unshifted cutoff adds V(rc) to the energy, whatever dt is
             msg += ("; the error is the same at every resolution, which points to something independent of the step"
-                    " (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a"
-                    " different problem) rather than to the integrator")
+                    " (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in"
+                    " the equations (for example a gyroscopic or a source term), or a reference for a different"
+                    " problem) rather than to the integrator")
         growth = _growth_hint(h_m, e_m)
         if growth:
             msg += growth
