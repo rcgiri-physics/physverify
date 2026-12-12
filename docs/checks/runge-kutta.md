@@ -34,6 +34,14 @@ Each property is checked only when you state it, and a mismatch fails in either 
 
 A convergence test on y' = -y (the "Dahlquist" test equation) measures the **linear** order, which can be higher than the real order. The table above that claims order 3 is order 2 on general problems but order 3 on y' = -y, so a library whose only test is y' = -y would never notice. A public Runge-Kutta library had exactly this case; physverify found it by the order conditions, and the library now records both orders.
 
+## Recover the coefficients from a stepper
+
+A callback that returns a different unit vector at each stage can expose the
+matrix, weights, and stage times a stepper uses. This checks the implementation
+directly, even when its published coefficient table is correct. See the
+[runnable RK4 probe](../examples/recover_tableau.py) and its
+[output](../examples/output/recover_tableau.txt).
+
 ## Rounded coefficients
 
 The default tolerance (1e-8) accepts coefficients typed with 9 or 10 digits. When a missing order is only a matter of too few digits, the message says so and suggests a tolerance to retry with.
