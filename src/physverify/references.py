@@ -442,6 +442,54 @@ def driven_damped_oscillator(
     return x, v
 
 
+def _as_rigid_body(w, I):
+    w = np.asarray(w, dtype=float)
+    I = np.asarray(I, dtype=float)
+    if w.shape != (3,) or I.shape != (3,):
+        raise ValueError("w and I must each be length-3 vectors")
+    if not np.all(np.isfinite(w)) or not np.all(np.isfinite(I)):
+        raise ValueError("w and I must be finite")
+    if np.any(I <= 0):
+        raise ValueError(f"moments of inertia must be positive, got {I}")
+    return w, I
+
+
+def rigid_body_rhs(w, I):
+    """Right-hand side of Euler's equations for a torque-free rigid body in the body frame.
+
+    For principal moments of inertia I1, I2, I3 and angular velocity w = (w1, w2, w3),
+        I1 w1' = (I2 - I3) w2 w3
+        I2 w2' = (I3 - I1) w3 w1
+        I3 w3' = (I1 - I2) w1 w2
+    Source: Landau and Lifshitz, Mechanics, 3rd ed. (1976), section 36.
+    """
+    w, I = _as_rigid_body(w, I)
+    w1, w2, w3 = w
+    I1, I2, I3 = I
+    return np.array([
+        (I2 - I3) * w2 * w3 / I1,
+        (I3 - I1) * w3 * w1 / I2,
+        (I1 - I2) * w1 * w2 / I3,
+    ], dtype=float)
+
+
+def rigid_body_invariants(w, I):
+    """Kinetic energy T and squared angular-momentum magnitude |L|^2 of a torque-free rigid body.
+
+    For principal moments of inertia I1, I2, I3 and angular velocity w = (w1, w2, w3),
+        T = (I1 w1^2 + I2 w2^2 + I3 w3^2) / 2
+        L2 = (I1 w1)^2 + (I2 w2)^2 + (I3 w3)^2
+    Both are constant along solutions of Euler's equations. Source: Landau and Lifshitz,
+    Mechanics, 3rd ed. (1976), section 36.
+    """
+    w, I = _as_rigid_body(w, I)
+    w1, w2, w3 = w
+    I1, I2, I3 = I
+    T = 0.5 * (I1 * w1 * w1 + I2 * w2 * w2 + I3 * w3 * w3)
+    L2 = (I1 * w1) ** 2 + (I2 * w2) ** 2 + (I3 * w3) ** 2
+    return float(T), float(L2)
+
+
 def kepler_orbit(t, a: float = 1.0, e: float = 0.0, gm: float = 1.0, t0: float = 0.0):
     """Exact position and velocity (pos, vel) of a bound planar Kepler orbit at time t.
 
@@ -676,6 +724,8 @@ REFERENCES = {
     "double_pendulum_energy": "double pendulum total energy",
     "cantilever_tip": "cantilever tip deflection and slope under an end load",
     "driven_damped_oscillator": "driven, damped harmonic oscillator x(t) and x'(t) (underdamped, 0 <= zeta < 1)",
+    "rigid_body_rhs": "torque-free rigid body (Euler's equations) right-hand side in the body frame",
+    "rigid_body_invariants": "torque-free rigid body kinetic energy and squared angular momentum",
     "kepler_orbit": "bound planar Kepler orbit position and velocity (0 <= e < 1) via Kepler's equation",
     "infinite_well_energy": "infinite square well levels",
     "barrier_transmission": "square-barrier transmission",
