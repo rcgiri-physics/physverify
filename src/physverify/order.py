@@ -311,13 +311,16 @@ def check_order(
         if len(e_m) >= 3 and e_m.max() / e_m.min() < 1.1:
             # seen in a real MD code: one pair crossing an unshifted cutoff adds V(rc) to the energy, whatever dt is
             msg += ("; the error is the same at every resolution, which points to something independent of the step"
-                    " (a jump in the model such as a potential cutoff crossing, a wrong constant, or a reference for a"
-                    " different problem) rather than to the integrator")
+                    " (a jump in the model such as a potential cutoff crossing, a wrong constant, a missing term in"
+                    " the equations (for example a gyroscopic or a source term), or a reference for a different"
+                    " problem) rather than to the integrator")
         growth = _growth_hint(h_m, e_m)
         if growth:
             msg += growth
         msg += (". If the reference is approximate, its error may be the plateau;"
-                " compare successive resolutions instead (the difference between the runs with N and 2N steps)")
+                " compare successive resolutions instead (the difference between the runs with N and 2N steps);"
+                " if the reference is itself a numerical solution, compare the run at N steps with the run at 2N"
+                " steps (self-convergence) instead")
         return OrderResult(FAIL, msg, fitted=0.0, **base)
 
     # errors within a factor 100 of the floor are partly round-off and pull the fitted order down; leave them out
@@ -342,13 +345,13 @@ def check_order(
                     " reaches it, so the steps may be too coarse (pre-asymptotic): repeat with finer steps before"
                     " calling this a bug")
         status = FAIL
-        if expected >= 3 and abs(p - 1) < 0.3:
+        if expected >= 2 and abs(p - 1) < 0.3:
             # neuraloperator FourierDiff (2026-12): a spectral derivative sampled on linspace(0, L, n), endpoint
             # included, while the code assumes x_j = j L / n, converged at exactly first order. Not for claims
-            # below 3, where order 1 is the usual sign of a code bug and the note would only add length.
-            msg += ("; order near 1 for a high-order method comes from a code bug or from the test setup: check that"
-                    " the grid matches the code's convention (endpoint included or not, x_j = j*L/n, L = n*dx) and that"
-                    " no boundary or initial value is only first order")
+            # below 2, where order 1 may be within tolerance or the usual sign of a code bug.
+            msg += ("; order near 1 for a high-order method comes from a code bug or from the test setup: on a"
+                    " spatial grid, check the grid convention: is the endpoint included, and is the spacing L/n or"
+                    " L/(n-1)? (x_j = j*L/n, L = n*dx), and check that no boundary or initial value is only first order")
         if np.any(np.diff(e_f) >= 0):
             msg += ("; the errors are not monotone over the fitted resolutions, which happens when the leading error"
                     " term changes sign or round-off is reached: try another test problem before calling this a bug")
@@ -371,6 +374,10 @@ def check_order(
     if near_floor:
         msg += (f"; {near_floor} finest resolution(s) within a factor 100 of the noise floor ({floor:.2g}) were left"
                 " out of the fit as round-off")
+        if status == FAIL:
+            # the error stopped falling at the floor: it may be set by the reference, not the solver
+            msg += ("; if the reference is itself a numerical solution, compare the run at N steps with the run at 2N"
+                    " steps (self-convergence) instead")
     if atol is not None:
         base["acceptance"] += f", and finest error at most {atol:g}"
         finest = float(errs[-1])

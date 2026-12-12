@@ -1,3 +1,3 @@
-v against exact v(T):       FAIL - observed order 1.03 is below the expected 2
+v against exact v(T):       FAIL - observed order 1.03 is below the expected 2; order near 1 for a high-order method comes from a code bug or from the test setup: on a spatial grid, check the grid convention: is the endpoint included, and is the spacing L/n or L/(n-1)? (x_j = j*L/n, L = n*dx), and check that no boundary or initial value is only first order
 v against exact v(T + h/2): PASS - observed order 2.05 (expected 2)
 v - h/2 a(x) against v(T):  PASS - observed order 2.00 (expected 2)
