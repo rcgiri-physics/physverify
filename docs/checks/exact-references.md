@@ -31,12 +31,16 @@ The differences are small and shrink as the grid is refined, as they should for 
 | Statistical physics | 2D Ising model by exact enumeration (up to 4x4), classical Heisenberg chain, open transverse-field Ising chain ground energy |
 | Stochastic differential equations | Pathwise geometric Brownian motion for a given Brownian value W(t), exact Ornstein-Uhlenbeck transition moments |
 | Heat and transport | heat-equation sine modes, periodic stochastic heat-mode moments, a moving and spreading Gaussian, the semi-infinite solid with a temperature step, the viscous Burgers travelling front |
-| Mechanics | double-pendulum accelerations and energy, cantilever tip deflection and slope, driven damped harmonic oscillator |
+| Mechanics | double-pendulum accelerations and energy, cantilever tip deflection and slope, driven damped harmonic oscillator, torque-free rigid body (Euler's equations) |
 | Quantum mechanics | infinite square well, square-barrier transmission, Morse levels and turning points |
 | Gravitation | Schwarzschild quasinormal frequencies, Kerr innermost stable orbit, exact light deflection |
 | Reactor physics | asymptotic period from the inhour equation, for either sign of reactivity |
 
 A real code used the positive-reactivity formula for a negative reactivity and was off by a factor of about 7000; the reference handles both signs.
+
+## Torque-free rigid body (Euler's equations)
+
+`rigid_body_rhs(w, I)` gives the body-frame right-hand side of Euler's equations for a torque-free rigid body with principal moments of inertia `I = (I1, I2, I3)`. `rigid_body_invariants(w, I)` returns the kinetic energy `T` and squared angular-momentum magnitude `|L|^2`, both constant along the exact motion (Landau and Lifshitz, *Mechanics*, 3rd ed., section 36).
 
 ## Exact Ornstein-Uhlenbeck and periodic stochastic heat modes
 
