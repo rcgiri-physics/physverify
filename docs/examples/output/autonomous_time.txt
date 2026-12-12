@@ -1,0 +1,2 @@
+RK4: PASS (observed order 4.0, expected 4)
+Half-length last stage: FAIL (observed order 0.9, expected 4)
