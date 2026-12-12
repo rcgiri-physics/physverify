@@ -16,9 +16,8 @@ When a check fails, the bug may be in your code, but it may also be in the spec 
 |---|---|---|
 | observed order a bit below the expected one, pairwise orders still rising | Steps too coarse (pre-asymptotic) | Finer steps, larger `ns` |
 | observed order higher than expected | The method converges faster on this problem, or the claimed order is too low | Check the claim; a smooth or symmetric test case can show super-convergence |
-| error does not decrease with resolution | A real bug, or a wrong constant or sign in the reference, or comparing at the wrong time, or a reference that is itself a numerical solution setting the floor | Compare the reference with the physics; see [pitfalls](pitfalls.md). If the reference is itself a numerical solution, compare the run at N steps with the run at 2N steps (self-convergence) instead |
+| error does not decrease with resolution | A real bug, or a wrong constant or sign in the reference, or comparing at the wrong time | Compare the reference with the physics; see [pitfalls](pitfalls.md) |
 | the error is the same at every resolution | Something independent of the step: a wrong constant, a missing term in the equations (for example a gyroscopic or a source term), a reference for a different problem, a potential cutoff | Check constants, the terms in the equations, and the problem set-up |
-| observed order about 1 where 2 or more is expected | A code bug, or on a spatial grid the wrong grid convention | Check the grid convention: is the endpoint included, and is the spacing L/n or L/(n-1)? |
 | INCONCLUSIVE, fewer than 2 resolutions above the noise floor | Errors already at round-off | Coarser steps, or a longer `t_end` |
 | INCONCLUSIVE, all step sizes are the same / must be positive | `h` computed wrongly in a hand-written study | Print the step sizes |
 | ERROR | The solver or adapter raised an exception | The message has the exception; often a shape mismatch between `source(t)` and the state |
