@@ -7,6 +7,7 @@ from .order import (
     check_exact,
     check_order,
     check_order_mc,
+    check_time_grid,
     fit_order,
     pairwise_orders,
 )
@@ -24,6 +25,7 @@ __all__ = [
     "check_exact",
     "check_order",
     "check_order_mc",
+    "check_time_grid",
     "fit_order",
     "invariant_study",
     "mms_order_study",

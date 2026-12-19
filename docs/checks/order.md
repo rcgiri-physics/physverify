@@ -2,6 +2,8 @@
 
 **Question:** does the error shrink as fast as the method promises?
 
+Before comparing final errors, run `physverify.check_time_grid(t, t0, t_end)` to check that output times increase strictly, stay in bounds and reach the requested endpoint within round-off.
+
 Every study on this site ends in `check_order(hs, errors, expected)`. If you already run your own convergence study, you can call it directly.
 
 ```python

@@ -9,7 +9,41 @@ from typing import Any, NamedTuple
 
 import numpy as np
 
-from .checks import EXACT, FAIL, INCONCLUSIVE, PASS, OrderResult
+from .checks import EXACT, FAIL, INCONCLUSIVE, PASS, OrderResult, Result
+
+
+def check_time_grid(t, t0: float, t_end: float, rtol: float | None = None) -> Result:
+    """Check increasing output times before comparing solutions at t_end.
+
+    Allow round-off at either boundary relative to the larger absolute
+    endpoint. The default relative tolerance grows with the number of
+    steps to allow accumulated round-off from repeated addition:
+    four times the number of samples times machine epsilon. An explicit
+    rtol replaces this default. The initial condition may be omitted.
+    """
+    if not (math.isfinite(t0) and math.isfinite(t_end) and t0 < t_end):
+        raise ValueError("expected finite endpoints with t0 < t_end")
+    times = np.asarray(t, dtype=float)
+    if times.ndim != 1 or not times.size:
+        return Result(FAIL, "expected a nonempty one-dimensional time grid")
+    if rtol is None:
+        rtol = 4 * times.size * np.finfo(float).eps
+    if not math.isfinite(rtol) or rtol < 0:
+        raise ValueError("rtol must be finite and non-negative")
+    tol = rtol * max(abs(t0), abs(t_end))
+    for i, time in enumerate(times):
+        if not math.isfinite(time):
+            return Result(FAIL, f"t[{i}] is not finite: {time}")
+        if t0 - time > tol:
+            return Result(FAIL, f"t[{i}] precedes t0 by {t0 - time:.6g}")
+        if time - t_end > tol:
+            return Result(FAIL, f"t[{i}] overshoots t_end by {time - t_end:.6g}")
+        if i and time <= times[i - 1]:
+            return Result(FAIL, f"times do not increase at t[{i}]: step {time - times[i - 1]:.6g}")
+    gap = t_end - times[-1]
+    if gap > tol:
+        return Result(FAIL, f"last time falls short of t_end by {gap:.6g}")
+    return Result(PASS, f"times increase within bounds and reach t_end within {tol:.6g}")
 
 
 class BrownianPaths(NamedTuple):
