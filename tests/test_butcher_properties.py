@@ -168,7 +168,7 @@ def test_additive_different_nodes_note():
     AI, bI = [[0, 0], [0.5, 0.5]], [0.5, 0.5]
     r = check_additive([AE, AI], [bE, bI], [[0, 0.5], [0, 1]], claimed=2)
     assert r.status == FAIL and "coupling conditions hold only up to order 1" in r.message
-    assert "complete for an autonomous problem" in r.message
+    assert "also cover f that depends on t" in r.message
 
 
 def test_audit_fixes():

@@ -60,7 +60,11 @@ Some codes store the error weights b - embedded instead (the local error is h * 
 
 ## IMEX and additive (ARK) pairs
 
-`check_additive([A_E, A_I], [b_E, b_I], [c_E, c_I], claimed=p)` checks the order of the pair, coupling conditions included: b of the root's part times Phi(t) must equal 1/gamma(t) for every rooted tree up to order p with every colouring of its vertices by the parts (Kennedy and Carpenter 2003, Appl. Numer. Math. 44, sec. 2). Checking each part with `check_tableau` misses the mixed trees: two different fourth-order methods on the same nodes have order 4 each and only order 2 as a pair. The message says whether the parts alone or only the coupling fall short. Pass `claimed_parts=(p_E, p_I)` when the documentation also claims an order for each part ("third order for the explicit terms"): each part's order and linear order are reported, and a part below its claim fails. Parts with different nodes c (from `cs`, or from the row sums when `cs` is not given) are reported: the conditions are complete for an autonomous problem, but when each part evaluates f at its own time t + c h further conditions apply, which are not checked.
+`check_additive([A_E, A_I], [b_E, b_I], [c_E, c_I], claimed=p)` checks the order of the pair, coupling conditions included: b of the root's part times Phi(t) must equal 1/gamma(t) for every rooted tree up to order p with every colouring of its vertices by the parts (Kennedy and Carpenter 2003, Appl. Numer. Math. 44, sec. 2). Checking each part with `check_tableau` misses the mixed trees: two different fourth-order methods on the same nodes have order 4 each and only order 2 as a pair. The message says whether the parts alone or only the coupling fall short. Pass `claimed_parts=(p_E, p_I)` when the documentation also claims an order for each part ("third order for the explicit terms"): each part's order and linear order are reported, and a part below its claim fails. Parts may have different nodes c, as the IMEX-SSP schemes of Pareschi and Russo (2005) must. When each part evaluates f at its own time t + c h and each c equals its part's row sums (checked when `cs` is given), the conditions also cover f(t, y): a t-derivative at a stage of part v gives the factor c^v_i, the same as a leaf of part v. A convergence study of Pareschi-Russo SSP3(4,3,3) on y' = y cos t + (-2y + sin t) shows order 3.
+
+## SSP coefficient
+
+`ssp_coefficient(A, b)` returns the strong-stability-preserving coefficient, Kraaijevanger's radius of absolute monotonicity (BIT 31, 1991): the method keeps any norm bound that forward Euler keeps, for steps up to that many times the forward Euler limit. `check_ssp(A, b, claimed=C)` fails when the coefficient is below the claim. Published values reproduced in the tests: Heun and Shu-Osher SSP3 1, SSPRK(3,2) and SSPRK(4,3) 2, SSPRK(s,2) s - 1, classical RK4 0, implicit midpoint and trapezoidal rule 2, implicit Euler unbounded (reported as inf). One sign typo in Shu-Osher SSP3 makes it 0. For an IMEX pair, the SSP claim is about the explicit part.
 
 ## Dense output
 
@@ -76,4 +80,4 @@ Some codes store the error weights b - embedded instead (the local error is h * 
 
 ## Not yet covered
 
-Stiff-order and stage-order conditions of IMEX pairs, the time conditions of pairs with different nodes, and stiff (B-convergence) conditions of Rosenbrock methods; see the [Roadmap](../roadmap.md).
+Stiff-order and stage-order conditions of IMEX pairs, and stiff (B-convergence) conditions of Rosenbrock methods; see the [Roadmap](../roadmap.md).
