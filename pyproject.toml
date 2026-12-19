@@ -90,6 +90,10 @@ files = [
     "src/physverify/order.py",
     "src/physverify/studies.py",
     "src/physverify/butcher.py",
+    "src/physverify/splitting.py",
+    "src/physverify/multistep.py",
+    "src/physverify/equilibria.py",
+    "src/physverify/bounds.py",
 ]
 follow_imports = "silent"
 ignore_missing_imports = true

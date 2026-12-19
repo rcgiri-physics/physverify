@@ -147,3 +147,86 @@ def residual_audit(conditions: Mapping[str, Any], *, rtol: float | None = None, 
                   " exact solution",
             INCONCLUSIVE: "some conditions could not be tested"}.get(status, status)
     return Result(status, prefix + head + "\n  " + "\n  ".join(lines))
+
+
+_STENCIL = {  # fourth-order central differences (Fornberg 1988, Math. Comp. 51, 699, table 1): offsets, weights
+    1: ((-2, -1, 1, 2), (1 / 12, -2 / 3, 2 / 3, -1 / 12)),
+    2: ((-2, -1, 0, 1, 2), (-1 / 12, 4 / 3, -5 / 2, 4 / 3, -1 / 12)),
+    3: ((-3, -2, -1, 1, 2, 3), (1 / 8, -1, 13 / 8, -13 / 8, 1, -1 / 8)),
+    4: ((-3, -2, -1, 0, 1, 2, 3), (-1 / 6, 2, -13 / 2, 28 / 3, -13 / 2, 2, -1 / 6)),
+}
+
+
+class Partials:
+    """Lazy finite-difference partial derivatives of u(*point) at one point: d["u"], d["u_x"], d["u_xxt"], ...
+
+    `names` are the variable names in the order u takes them (default x, t). Steps scale with each derivative's
+    order so that round-off and truncation stay near 1e-8 relative for smooth u of size 1 on scale 1.
+    """
+
+    def __init__(self, u, point, names=("x", "t"), h=None):
+        self.u, self.p, self.names = u, np.asarray(point, dtype=float), tuple(names)
+        self.h = h
+        self.cache: dict = {}
+
+    def _d(self, counts, p):
+        for i, k in enumerate(counts):
+            if k:
+                offs, w = _STENCIL[k]
+                h = self.h or {1: 1e-3, 2: 1e-2 / 2, 3: 2e-2, 4: 4e-2}[k] * max(1.0, abs(p[i]))
+                rest = list(counts)
+                rest[i] = 0
+                total = 0.0
+                for o, wi in zip(offs, w):
+                    q = p.copy()
+                    q[i] += o * h
+                    total = total + wi * self._d(rest, q)
+                return total / h**k
+        return complex(self.u(*p)) if np.iscomplexobj(self.u(*p)) else float(self.u(*p))
+
+    def __getitem__(self, key: str):
+        if key not in self.cache:
+            if key == "u":
+                self.cache[key] = self._d([0] * len(self.names), self.p)
+            else:
+                head, _, sub = key.partition("_")
+                if head != "u" or not sub or any(c not in self.names for c in sub):
+                    raise KeyError(f"{key!r}: use u, u_x, u_xx, u_xt ... with variables {self.names}")
+                counts = [sub.count(n) for n in self.names]
+                if max(counts) > 4:
+                    raise KeyError(f"{key!r}: at most four derivatives in one variable")
+                self.cache[key] = self._d(counts, self.p)
+        return self.cache[key]
+
+
+def check_solves(u, equation, points, *, names=("x", "t"), rtol: float = 1e-5, h=None, label: str = "") -> Result:
+    """PASS when the claimed exact solution u(*point) satisfies the equation at every point, by finite differences.
+
+    `equation(d)` returns the list of the equation's terms, whose sum must vanish, using d["u"], d["u_t"],
+    d["u_xx"] ...; for Burgers, `lambda d: [d["u_t"], d["u"] * d["u_x"], -nu * d["u_xx"]]`. The residual is compared
+    with the largest term, so a FAIL means the "exact" solution does not solve the equation (in the 2026-12 round of
+    published papers, seven printed exact or series solutions failed this way). Written from the paper's own
+    equation, not from code. `rtol` allows for the finite-difference error (about 1e-8 for smooth u of size 1).
+    """
+    prefix = f"{label}: " if label else ""
+    size = 0.0
+    rel = []
+    pts = [np.atleast_1d(np.asarray(p, dtype=float)) for p in points]
+    for p in pts:
+        terms = np.asarray(equation(Partials(u, p, names, h)), dtype=complex)
+        if not np.all(np.isfinite(terms)):
+            return Result(FAIL, prefix + f"a term is not finite at point {p}")
+        s = float(np.max(np.abs(terms)))
+        r = abs(complex(terms.sum()))
+        rel.append(r / s if s > 0 else 0.0)
+        size = max(size, s)
+    if size <= TINY_TERMS:
+        return Result(INCONCLUSIVE, prefix + f"every term is at most {size:.3g} at these points, so they give no scale")
+    m = max(rel)
+    if m > rtol:
+        j = int(np.argmax(rel))
+        return Result(FAIL, prefix + f"the claimed solution does not solve the equation: at point {pts[j]} the residual "
+                                     f"is {m:.3g} of the largest term (allowed {rtol:g} for finite differences); "
+                                     f"{sum(r > rtol for r in rel)} of {len(rel)} points fail")
+    return Result(PASS, prefix + f"residual at most {m:.2g} of the largest term at {len(rel)} points "
+                                 f"(finite differences, allowed {rtol:g})")

@@ -80,6 +80,7 @@ nav:
       - Conserved quantities and budgets: checks/conservation.md
       - Exact patch tests: checks/patch.md
       - Runge-Kutta tables: checks/runge-kutta.md
+      - Claims printed in a paper: checks/printed-claims.md
       - Exact references: checks/exact-references.md
       - Identities and round trips: checks/identities.md
       - Hidden defaults, scale, stencils and fluxes: checks/defaults-scale-stencils.md

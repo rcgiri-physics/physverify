@@ -564,6 +564,20 @@ def kepler_orbit(t, a: float = 1.0, e: float = 0.0, gm: float = 1.0, t0: float =
     return pos, vel
 
 
+def caputo_power(k: float, alpha: float, t):
+    """Caputo derivative of order alpha > 0 of t^k (k >= 0): Gamma(k+1)/Gamma(k+1-alpha) t^(k-alpha), and 0 when k is
+    an integer below ceil(alpha) (Podlubny, Fractional Differential Equations, 1999, sec. 2.4). Term by term this
+    checks fractional power-series solutions (Adomian, homotopy, residual power series). Note 1/Gamma(1-alpha) is not
+    0 for 0 < alpha < 1."""
+    from math import ceil, gamma
+    t = np.asarray(t, dtype=float)
+    if alpha <= 0:
+        raise ValueError("alpha must be positive")
+    if float(k).is_integer() and k < ceil(alpha):
+        return np.zeros_like(t)
+    return gamma(k + 1) / gamma(k + 1 - alpha) * t ** (k - alpha)
+
+
 # --- quantum mechanics -------------------------------------------------------------------------------
 
 
@@ -592,6 +606,29 @@ def tfim_open_ground_energy(N: int, J: float, h: float) -> float:
         B[i, i + 1], B[i + 1, i] = J, -J
     eps = np.linalg.eigvalsh(np.block([[A, B], [-B, -A]]))
     return float(-0.5 * np.sum(eps[eps > 0]))
+
+
+def schrodinger_levels(V, a: float, b: float, n_levels: int = 3, *, l=None, hbar: float = 1.0, m: float = 1.0,
+                       n: int = 1000):
+    """Lowest bound-state energies of -hbar^2/(2m) u'' + V u = E u on (a, b) with u(a) = u(b) = 0, for checking
+    printed energy formulas of any potential (Hulthen, Deng-Fan, quantum wells, ...).
+
+    With `l` given the problem is radial: u = r R(r), V gets the centrifugal term hbar^2 l(l+1)/(2 m r^2), and a may
+    be 0. Second-order finite differences on n and 2n interior points, Richardson-extrapolated (error O(h^4) for
+    smooth V); take b far enough out that the levels no longer change, and compare with a tolerance of about 1e-5
+    relative. Independent of any formula: only the equation is used. hydrogen (V = -1/r, l = 0) gives -1/(2 k^2).
+    """
+    def solve(N):
+        x = np.linspace(a, b, N + 2)[1:-1]
+        h = (b - a) / (N + 1)
+        pot = np.asarray(V(x), dtype=float) * np.ones_like(x)
+        if l is not None:
+            pot = pot + hbar**2 * l * (l + 1) / (2 * m * x * x)
+        k = hbar**2 / (2 * m * h * h)
+        H = np.diag(pot + 2 * k) - k * np.eye(N, k=1) - k * np.eye(N, k=-1)
+        return np.linalg.eigvalsh(H)[:n_levels]
+    e1, e2 = solve(n), solve(2 * n + 1)  # 2n+1 interior points halve h exactly
+    return (4 * e2 - e1) / 3
 
 
 # --- molecules ---------------------------------------------------------------------------------------
@@ -729,6 +766,8 @@ REFERENCES = {
     "kepler_orbit": "bound planar Kepler orbit position and velocity (0 <= e < 1) via Kepler's equation",
     "infinite_well_energy": "infinite square well levels",
     "barrier_transmission": "square-barrier transmission",
+    "caputo_power": "Caputo fractional derivative of t^k, for fractional series solutions",
+    "schrodinger_levels": "bound-state energies of any 1D or radial potential (finite differences, extrapolated)",
     "tfim_open_ground_energy": "open transverse-field Ising chain ground energy (free fermions)",
     "morse_levels": "Morse vibrational levels G(v)",
     "morse_turning_width": "Morse classical turning-point width at energy E",
