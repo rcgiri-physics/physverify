@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **`check_time_grid(t, t0, t_end)`** (#226, contributed by VENKATESH7569; closes #223). Before an order study compares errors at the final time, checks that the returned times are finite, strictly increasing, inside [t0, t_end] and reach t_end. The default tolerance is 4 x (number of times) x machine epsilon relative to the larger endpoint, so the round-off of `t += dt` over 10^5 or 10^6 steps passes, while `np.arange(0, 1, 0.25)` (stops at 0.75) and a grid missing its last step fail.
 - **Checks for claims printed in papers** (from testing published method papers; `docs/checks/printed-claims.md`). Each check uses only the printed numbers and the stated equation:
   - `splitting.check_splitting(a, b, claimed=p)` and `check_splitting(gammas=..., claimed=p)`: order of splitting and composition methods, including complex coefficients. It measures the local error against exp(h(A+B)) on random non-commuting matrices. A misprinted exponent in a triple jump drops order 4 to 2.
   - `multistep.check_multistep(nodes, alpha, beta, claimed=p, error_constant=C)`: order conditions and error constant (sign included) of multistep, hybrid and block-method rows, exact for Fractions.
