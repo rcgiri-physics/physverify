@@ -37,7 +37,7 @@ Listed under 0.11.0 in the [changelog](CHANGELOG.md):
 
 1. **Runge-Kutta catalogue v0.2** ([runge-kutta-catalog](https://github.com/rcgiri-physics/runge-kutta-catalog)): outcomes refreshed from each library, then the IMEX pairs, dense output, splitting and multistep results already checked in the census.
 2. **Real steppers whose tables pass:** run a few libraries' own stepping code on an autonomous problem and on y′ = y cos t, with a separate verdict for the endpoint order, the error estimate and the dense output.
-3. **Smaller items:** IMEX stiff-order conditions and the time conditions when the parts use different nodes; wave and advection-diffusion checks after heat; whole PDE order studies from SymPy; stochastic checks that stop sampling once the result is decisive.
+3. **Smaller items:** IMEX stiff-order conditions; wave and advection-diffusion checks after heat; whole PDE order studies from SymPy; stochastic checks that stop sampling once the result is decisive.
 4. **Next census of hand-copied tables:** quadrature rules first (Gauss-Kronrod, Lebedev, Gauss-Jacobi), then finite-difference stencils, then physical constants against CODATA 2022.
 5. **1.0:** freeze the API, remove what is deprecated, and move from Alpha to Beta.
 

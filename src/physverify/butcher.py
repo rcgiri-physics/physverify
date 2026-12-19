@@ -564,12 +564,73 @@ def from_low_storage(A, B):
     return tab, w, tab.sum(axis=1)
 
 
+# --- strong stability preserving (SSP) coefficient ------------------------------------------------------
+# The SSP coefficient of (A, b) is Kraaijevanger's radius of absolute monotonicity R (Kraaijevanger 1991,
+# BIT 31, 482-528): with K = [[A, 0], [b^T, 0]], r <= R exactly when (I + rK) is invertible,
+# rK(I + rK)^{-1} >= 0 and (I + rK)^{-1} e >= 0 elementwise; the set of such r is the interval [0, R]
+# (Ferracina & Spijker 2005, Math. Comp. 74, Thm 2.2; Ketcheson 2008, SISC 30, sec. 2). A method is then SSP
+# for step sizes up to R times the forward Euler limit.
+
+def _absolutely_monotonic(K, r, tol):
+    n = K.shape[0]
+    try:
+        M = np.linalg.inv(np.eye(n) + r * K)
+    except np.linalg.LinAlgError:
+        return False
+    # entries of rK(I + rK)^{-1} are O(r), a forbidden negative one O(r^2): tolerate roundoff relative to r,
+    # or a fixed tolerance would report sqrt(tol) for a method whose coefficient is 0 (classical RK4)
+    return bool((r * K @ M).min() >= -tol * max(r, 1.0) * r and (M @ np.ones(n)).min() >= -tol)
+
+
+def ssp_coefficient(A, b, *, rmax: float = 1e3, tol: float = 1e-12) -> float:
+    """SSP coefficient (radius of absolute monotonicity) of the method (A, b), by bisection to about 1e-12
+    relative; inf when it exceeds `rmax` (implicit Euler has inf), 0 when the method is not SSP at all."""
+    A, b, _ = square_tableau(A, b)
+    s = b.size
+    K = np.zeros((s + 1, s + 1))
+    K[:s, :s], K[s, :s] = A, b
+    if not np.all(np.isfinite(K)):
+        raise ValueError("A and b must be finite")
+    if _absolutely_monotonic(K, rmax, tol):
+        return float("inf")
+    lo, hi = 0.0, float(rmax)
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if _absolutely_monotonic(K, mid, tol):
+            lo = mid
+        else:
+            hi = mid
+    return 0.0 if lo < 1e-9 else lo  # below 1e-9 the tolerance, not the method, decides
+
+
+def check_ssp(A, b, *, claimed: float, label: str = "", rtol: float = 1e-8) -> Result:
+    """PASS when the SSP coefficient of (A, b) is at least the claimed value. A bare "SSP" label claims a
+    positive coefficient; pass the value the source gives (1 for Heun and Shu-Osher SSP3, 2 for SSP(3,2))."""
+    prefix = f"{label}: " if label else ""
+    bad = _nonfinite(prefix, A=A, b=b)
+    if bad:
+        return bad
+    if not (np.isfinite(claimed) and claimed > 0):
+        return Result(FAIL, prefix + f"claimed SSP coefficient {claimed!r} must be a positive number; nothing checked")
+    C = ssp_coefficient(A, b)
+    shown = "infinite (above 1000)" if C == float("inf") else f"{C:.6g}"
+    what = (f"SSP coefficient (Kraaijevanger radius of absolute monotonicity) {shown}, claimed {claimed:g}:"
+            " the method keeps any norm bound of forward Euler for steps up to that many times its limit")
+    if C >= claimed * (1 - rtol):
+        return Result(PASS, prefix + what)
+    return Result(FAIL, prefix + what)
+
+
 # --- additive (IMEX, ARK) methods -------------------------------------------------------------------
 # y' = f1(y) + f2(y) + ..., each part with its own table (A^v, b^v) sharing the stages. The method has order
 # p exactly when b^{v(root)} . Phi(t) = 1/gamma(t) for every rooted tree of at most p vertices with every
 # colouring of its vertices by the parts; Phi uses A^{v(child root)} on each edge (Kennedy & Carpenter 2003,
 # Appl. Numer. Math. 44, sec. 2; Hairer, Norsett & Wanner I, sec. II.15, P-series). Checking each part alone
 # (one colour) misses the mixed conditions: a pair can have order 3 per part and order 2 together.
+# Non-autonomous f_v(t, y), each part at its own time t + c^v_i h: a t-derivative of f_v at stage i adds a
+# leaf with factor c^v_i, and with c^v = A^v e that is the factor of a leaf of colour v; the exact flow
+# weights both trees 1/gamma(t). So the coloured conditions are complete for f(t, y) too, also when the
+# parts' nodes differ (as in GARK methods, Sandu & Guenther 2015, SINUM 53, sec. 2, internal consistency).
 
 def _colourings(t, n):
     """All colourings of tree t by n colours, as (colour, (coloured children...))."""
@@ -622,9 +683,8 @@ def check_additive(As, bs, cs=None, *, claimed: int, label: str = "", tol: float
     linear order (on y' = lambda y) are reported: jax-cfd and NeuralGCM's dinosaur documented SIL3 (Whitaker &
     Kar 2013) as third order explicitly, but its explicit part has order 2 and linear order 3 (2026-12).
 
-    If `cs` is given, each part's row sums must equal its c, and the parts' c must agree with each other
-    (the usual assumption of the coupling conditions; a pair with different nodes needs more conditions
-    than are checked here, so it is reported)."""
+    If `cs` is given, each part's row sums must equal its c. Parts may have different nodes (Pareschi & Russo
+    2005 need them): the conditions checked also cover f(t, y), as the comment above _colourings explains."""
     prefix = f"{label}: " if label else ""
     if len(As) != len(bs) or (cs is not None and len(cs) != len(As)):
         counts = f"{len(As)} coefficient matrices and {len(bs)} weight vectors"
@@ -661,10 +721,9 @@ def check_additive(As, bs, cs=None, *, claimed: int, label: str = "", tol: float
             if np.max(np.abs(A.sum(axis=1)[: c.size] - c[: A.shape[0]])) > tol:
                 fails.append(f"row sums of part {v + 1} differ from its c")
         nodes_differ = nodes_differ or any(c.size != cs[0].size or np.max(np.abs(c - cs[0])) > tol for c in cs[1:])
-    if nodes_differ:
-        notes.append("the parts have different nodes c: the conditions checked here are complete for an autonomous"
-                     " problem, but when each part evaluates f at its own time t + c h, time is not one shared variable"
-                     " and further conditions apply (not checked; to check them, write t as a state variable)")
+    if nodes_differ and not fails:
+        notes.append("the parts have different nodes c; with each part evaluating f at its own time t + c h and"
+                     " each c equal to its part's row sums, these conditions also cover f that depends on t")
     if claimed_parts is not None:
         if len(claimed_parts) != len(As):
             return Result(FAIL, prefix + f"{len(claimed_parts)} part claims for {len(As)} parts; invalid input, nothing checked")
