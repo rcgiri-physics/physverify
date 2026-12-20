@@ -6,6 +6,10 @@ An Introduction to Numerical Analysis, sec. 2.2): x* is an equilibrium of x' = f
 asymptotically stable when every eigenvalue of the Jacobian at x* has a negative real part and unstable when one has
 a positive real part; an iteration of order q has e_{k+1} ~ C e_k^q, so the computational order
 ln(e_{k+1}/e_k) / ln(e_k/e_{k-1}) tends to q (Weerakoon and Fernando 2000, Appl. Math. Lett. 13, 87).
+
+The basic reproduction number of a compartmental model is the spectral radius of F V^-1 at the disease-free
+equilibrium, where F is the Jacobian of the new-infection terms and V = F - J that of all other transfers, both over
+the infected compartments only (van den Driessche and Watmough 2002, Math. Biosci. 180, 29, Theorem 2).
 """
 
 from __future__ import annotations
@@ -68,6 +72,52 @@ def check_equilibrium(f, x, *, stable: str | bool | None = None, scale=None, rto
     got = STABLE if top < 0 else UNSTABLE
     status = PASS if got == claim else FAIL
     return Result(status, f"{msg}; Jacobian eigenvalues {evs}: {got} (claimed {claim})")
+
+
+def check_reproduction_number(f, new_infections, x0, infected, *, claimed, rtol: float = 1e-6,
+                              label: str = "") -> Result:
+    """PASS when `claimed` equals the next-generation R0 = rho(F V^-1) of x' = f(x) at the disease-free state `x0`.
+
+    `f(x)` is the whole right-hand side with the parameters fixed (a fractional order does not change it: equilibria
+    and R0 come from f = 0 and its Jacobian). `new_infections(x)` returns, for every compartment, the rate at which
+    new infections enter it, and 0 elsewhere: only S -> infected transmission belongs here; progression between
+    infected compartments (E -> I, carrier -> symptomatic) belongs to V. `infected` lists the indices of the infected
+    compartments: every one that is infected, including quarantined or hospitalised people who can still return to
+    an infectious class. `claimed` is the printed R0 at the same parameter values.
+
+    The check first asks whether `x0` is an equilibrium with the infected compartments empty; a model with a source
+    of infection that does not depend on the infected has no disease-free state, and then no R0 of this kind.
+    """
+    name = f"{label}: " if label else ""
+    x0 = np.atleast_1d(np.asarray(x0, dtype=float))
+    idx = list(infected)
+    if np.any(x0[idx] != 0):
+        return Result(FAIL, f"{name}x0 is not disease-free: infected compartments {idx} hold {x0[idx]}")
+    eq = check_equilibrium(f, x0)
+    if eq.status != PASS:
+        return Result(FAIL, f"{name}there is no disease-free equilibrium at x0: {eq.message}. A term that feeds an "
+                            f"infected compartment without any infected present (for example +delta*P in dI/dt) "
+                            f"leaves no disease-free state, so a next-generation R0 is not defined")
+    J = jacobian_fd(f, x0)[np.ix_(idx, idx)]
+    F = jacobian_fd(new_infections, x0)[np.ix_(idx, idx)]
+    if np.any(F < -1e-12 * max(1.0, float(np.max(np.abs(F))))):
+        return Result(FAIL, f"{name}F has a negative entry; new_infections must hold only rates of new infection")
+    V = F - J
+    try:
+        K = F @ np.linalg.inv(V)
+    except np.linalg.LinAlgError:
+        return Result(INCONCLUSIVE, f"{name}V is singular: some infected compartment is never left; check `infected`")
+    r0 = float(np.max(np.abs(np.linalg.eigvals(K))))
+    msg = f"{name}next-generation R0 = rho(F V^-1) = {r0:.6g} over compartments {idx}; claimed {claimed:.6g}"
+    if abs(claimed - r0) <= rtol * max(abs(r0), 1e-300):
+        return Result(PASS, msg)
+    hints = []
+    if r0 > 0 and abs(claimed ** 2 - r0) <= 1e-4 * r0:
+        hints.append("the claimed value is the square root of rho(F V^-1)")
+    if r0 > 0:
+        hints.append(f"ratio claimed/R0 = {claimed / r0:.6g} (a dropped susceptible population or a missing "
+                     f"compartment shows up as a constant factor)")
+    return Result(FAIL, msg + ": " + "; ".join(hints))
 
 
 def computational_order(iterates, root=None) -> list:
