@@ -5,7 +5,6 @@ closed forms below are derived by hand from F V^-1 for each model. The failing c
 in a random sample of published fractional epidemic models (round 16 study).
 """
 import numpy as np
-import pytest
 
 from physverify.checks import FAIL, PASS
 from physverify.equilibria import check_equilibrium, check_reproduction_number
