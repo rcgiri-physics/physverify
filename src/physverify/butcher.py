@@ -836,10 +836,61 @@ def rosenbrock_dense_residuals(alpha, gamma, b_of_theta, *, max_order: int = 5, 
     return out
 
 
+def rosenbrock_dae_residuals(alpha, gamma, b) -> dict:
+    """{number: residual} of the extra order conditions for index-1 DAEs y' = f(y, z), 0 = g(y, z), as numbered in
+    Steinebach (BIT 63:27, 2023), Table 3 (no. 18-40, from Roche 1988), and Table 4 no. 45-47 (Jax: at least order
+    2 for index-1 problems with an inexact Jacobian). With a_i the row sums of alpha, beta_i those of B = alpha +
+    Gamma (diagonal gamma included) and W = B^-1. Raises ValueError when B is singular (a zero gamma_ii)."""
+    al = np.asarray(alpha, dtype=float)
+    G = np.asarray(gamma, dtype=float)
+    b = np.asarray(b, dtype=float)
+    B = al + G
+    if abs(np.linalg.det(B)) < 1e-300 or np.linalg.cond(B) > 1e14:
+        raise ValueError("alpha + Gamma is singular (a zero gamma_ii?): the index-1 DAE conditions need its inverse")
+    W = np.linalg.inv(B)
+    a, beta = al.sum(axis=1), B.sum(axis=1)
+    a2, a3 = a ** 2, a ** 3
+    X = al @ W @ a2
+    Ab = al @ beta
+    cond = {
+        18: (b @ W @ a2, 1),
+        19: ((b * a) @ al @ W @ a2, 1 / 4), 20: (b @ W @ a3, 1),
+        21: (b @ W @ (a * Ab), 1 / 2), 22: (b @ W @ (a * X), 1),
+        23: ((b * a) @ al @ W @ a3, 1 / 5), 24: ((b * a) @ al @ W @ (a * Ab), 1 / 10),
+        25: ((b * a) @ al @ W @ (a * X), 1 / 5), 26: (b @ (Ab * X), 1 / 10),
+        27: ((b * a2) @ al @ W @ a2, 1 / 5), 28: (b @ B @ (a * X), 1 / 20), 29: (b @ X ** 2, 1 / 5),
+        30: (b @ W @ a ** 4, 1), 31: (b @ W @ (a2 * Ab), 1 / 2), 32: (b @ W @ (a2 * X), 1),
+        33: (b @ W @ (a * (al @ B @ beta)), 1 / 6), 34: (b @ W @ (a * (al @ a2)), 1 / 3),
+        35: (b @ W @ (a * (al @ W @ a3)), 1), 36: (b @ W @ (a * (al @ W @ (a * Ab))), 1 / 2),
+        37: (b @ W @ (a * (al @ W @ (a * X))), 1), 38: (b @ W @ Ab ** 2, 1 / 4),
+        39: (b @ W @ (Ab * X), 1 / 2), 40: (b @ W @ X ** 2, 1),
+        45: (b @ G.sum(axis=1), 0), 46: (b @ al @ W @ a, 1 / 2), 47: (b @ W @ a, 1),
+    }
+    return {k: abs(float(v) - t) for k, (v, t) in cond.items()}
+
+
+# the DAE order each condition belongs to (Steinebach 2023, Table 3)
+_DAE_ORDER = {18: 3, **{k: 4 for k in range(19, 23)}, **{k: 5 for k in range(23, 41)}}
+
+
+def rosenbrock_dae_order(alpha, gamma, b, *, tol: float = 1e-8) -> int:
+    """Highest p <= 5 for which the index-1 DAE conditions of order <= p (no. 18-40) hold; 2 when no. 18 fails.
+    Orders 1 and 2 need no extra conditions; the ODE conditions are separate and not included here."""
+    res = rosenbrock_dae_residuals(alpha, gamma, b)
+    p = 2
+    for q in (3, 4, 5):
+        if all(res[k] <= tol for k, o in _DAE_ORDER.items() if o == q):
+            p = q
+        else:
+            break
+    return p
+
+
 def check_rosenbrock(alpha, gamma, b, *, claimed: int, label: str = "", w_method: bool = False,
                      claimed_embedded: int | None = None, embedded=None, tol: float = 1e-8,
                      max_order: int | None = None, c=None, d=None, dense=None, claimed_dense: int | None = None,
-                     thetas=None) -> Result:
+                     thetas=None, claimed_dae: int | None = None, claimed_dae_embedded: int | None = None,
+                     inexact_jacobian_dae: bool = False) -> Result:
     """PASS when the Rosenbrock method (alpha, Gamma, b) has the claimed order; with w_method=True, the order
     for any Jacobian approximation (W-method). Gamma is the full lower-triangular matrix with gamma_ii on the
     diagonal. Also reports R(inf) and A-stability, from the RK method (alpha + Gamma, b).
@@ -851,7 +902,12 @@ def check_rosenbrock(alpha, gamma, b, *, claimed: int, label: str = "", w_method
 
     `dense` with `claimed_dense`: the dense-output weights b(theta) (a callable, or one vector with `thetas=[theta]`),
     checked for that order at every theta (default 0, 0.1, ..., 1). Codes that store the interpolant in transformed form
-    (Rodas: y0 + theta (y1 - y0) + theta (theta - 1)(...)) must be converted to weights on the k_i first."""
+    (Rodas: y0 + theta (y1 - y0) + theta (theta - 1)(...)) must be converted to weights on the k_i first.
+
+    `claimed_dae` (3, 4 or 5; `claimed_dae_embedded` for the embedded weights): the extra conditions for index-1
+    DAEs (Roche 1988; numbered 18-40 in Steinebach, BIT 2023, Table 3), which ODE tests cannot see: a method of
+    ODE order 4 can drop to order 2 in the algebraic variable. `inexact_jacobian_dae=True`: Jax's conditions
+    45-47, order 2 for index-1 DAEs with an approximate Jacobian (Rodas4P2, Rodas5P)."""
     top = max(max_order or claimed + 1, claimed)
     kind = "W-method" if w_method else "Rosenbrock (exact Jacobian)"
     prefix = f"{label}: " if label else ""
@@ -924,6 +980,32 @@ def check_rosenbrock(alpha, gamma, b, *, claimed: int, label: str = "", w_method
                          f" (claimed {claimed_dense}; {shd})")
     elif claimed_dense is not None:
         raise ValueError("claimed_dense given without dense weights")
+    if claimed_dae_embedded is not None and embedded is None:
+        raise ValueError("claimed_dae_embedded given without embedded weights")
+    for which, q, bb in (("", claimed_dae, b), ("embedded weights: ", claimed_dae_embedded, embedded)):
+        if q is None:
+            continue
+        if q not in (1, 2, 3, 4, 5):
+            raise ValueError(f"DAE order {q}: the index-1 conditions are implemented up to order 5")
+        res = rosenbrock_dae_residuals(alpha, gamma, bb)
+        pd = rosenbrock_dae_order(alpha, gamma, bb, tol=tol)
+        wrong = [k for k, o in _DAE_ORDER.items() if o <= q and res[k] > tol]
+        if wrong:
+            fails.append(f"{which}index-1 DAE order {q} claimed, but DAE condition(s) "
+                         + ", ".join(f"{k} ({res[k]:.1e})" for k in wrong[:6]) + (" ..." if len(wrong) > 6 else "")
+                         + f" fail (Steinebach 2023, Table 3); DAE order {pd}")
+        else:
+            nos = {3: "18", 4: "18-22", 5: "18-40"}.get(q)
+            notes.append(f"{which}index-1 DAE conditions up to order {q} hold (no. {nos})" if nos
+                         else f"{which}index-1 DAE order {q} needs no extra conditions")
+    if inexact_jacobian_dae:
+        res = rosenbrock_dae_residuals(alpha, gamma, b)
+        wrong = [k for k in (45, 46, 47) if res[k] > tol]
+        if wrong:
+            fails.append("inexact-Jacobian DAE conditions (Jax; Steinebach 2023, Table 4) fail: "
+                         + ", ".join(f"{k} ({res[k]:.1e})" for k in wrong))
+        else:
+            notes.append("inexact-Jacobian DAE conditions 45-47 hold (order 2 for index-1 DAEs with any Jacobian)")
     B = np.asarray(alpha, dtype=float) + G
     notes.append(f"R(inf) = {r_infinity(B, b):.3g}, A-stability margin {a_stability_margin(B, b):.2g}"
                  " (stability of the linear test equation, same for W-methods)")
