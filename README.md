@@ -6,7 +6,7 @@
 
 A simulation can run, give plausible numbers and still be wrong: a sign slip, a missing factor of 2, one coefficient copied with a digit dropped. Comparing with one stored answer rarely shows it, because nobody knows the exact answer for a real simulation. The mathematics still predicts things you can test: the error must shrink at the method's order, a manufactured solution must come back, an insulated domain must keep its heat, a Runge–Kutta table must satisfy its order conditions. physverify runs those tests and says in plain words what was tested and what came out: PASS, FAIL, EXACT or INCONCLUSIVE, with the numbers.
 
-Its strongest coverage is ODE time integration; PDEs are covered in selected cases (the heat equation in 1D, 2D and 3D, and 1D transport). It needs only NumPy and runs from Python, the command line, pytest or GitHub Actions. [qmat](https://github.com/Parallel-in-Time/qmat) and [exponax-spde](https://github.com/GVourvachakis/exponax-spde) run its checks in their own tests. Current release: 0.11.0 (v0.11.0); actively developed, feedback welcome.
+Its strongest coverage is ODE time integration; PDEs are covered in selected cases (the heat equation in 1D, 2D and 3D, and 1D transport). It needs only NumPy and runs from Python, the command line, pytest or GitHub Actions. [qmat](https://github.com/Parallel-in-Time/qmat) and [exponax-spde](https://github.com/GVourvachakis/exponax-spde) run its checks in their own tests. Current release: 0.12.0 (v0.12.0); actively developed, feedback welcome.
 
 ## Try it
 
@@ -70,7 +70,7 @@ Change the last row of `A` to `[0, 0, 0.9, 0]` and the verdict is FAIL: the tabl
 **On every push.** A failed check fails the job, like a broken unit test ([CI guide](https://rcgiri-physics.github.io/physverify/ci/)):
 
 ```yaml
-      - uses: rcgiri-physics/physverify@v0.11.0
+      - uses: rcgiri-physics/physverify@v0.12.0
         with:
           specs: tests/verify_*.py
 ```
