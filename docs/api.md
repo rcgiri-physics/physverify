@@ -122,7 +122,7 @@ See [Numerical controls, paths and Itô integrals](checks/numerical-controls.md)
 |---|---|
 | `check_step_independence(run, dts, rtol=0.05, z=4.0)` | A quantity at a fixed physical time settles as dt shrinks; otherwise reports value ~ dt^k. |
 | `check_tolerance_response(run, tols, min_slope=0.5, floor=0.0)` | An adaptive solver's error follows its tolerance. |
-| `check_ito_integrals(generate, ps=(None,), h=1.0)` | Iterated Itô integrals satisfy exact identities and the isometry; a residual must fall with the series length. |
+| `check_ito_integrals(generate, ps=(None,), h=1.0)` | Iterated Itô integrals satisfy exact identities (with optional time integrals, Kloeden-Platen 2.21-2.22) and the isometry; a residual must fall with the series length. |
 
 ## Runge-Kutta tables (`physverify.butcher`)
 
