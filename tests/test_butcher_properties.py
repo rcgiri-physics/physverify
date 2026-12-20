@@ -245,6 +245,7 @@ def test_rosenbrock_c_and_d_against_row_sums():
     good = [0.25, -0.1043, 0.1035, -0.0362, 0, 0]
     r = check_rosenbrock(alpha, G, b, claimed=4, c=c, d=good, tol=1e-6)
     assert r.ok and "d agrees" in r.message and "c agrees" in r.message, r.message
+    assert check_rosenbrock(alpha, G, b, claimed=4, claimed_dae=4).ok  # RODAS satisfies DAE no. 18-22
     boost = [0.25, -0.1043, 0.1035, +0.0362, 0, 0]
     r = check_rosenbrock(alpha, G, b, claimed=4, c=c, d=boost, tol=1e-6)
     assert not r.ok and "d[3]" in r.message and "sign flipped" in r.message, r.message
@@ -329,3 +330,49 @@ def test_from_low_storage_williamson_and_carpenter_kennedy():
     assert check_tableau(A, b, c, claimed=3).status == "FAIL"
     with pytest.raises(ValueError):
         from_low_storage([0, 1], [1])
+
+
+def _from_transformed(A, C, m, gamma):
+    """Hairer's transformed form (A, C, m) back to (alpha, Gamma, b): Gamma^-1 = I/gamma - C."""
+    G = np.linalg.inv(np.eye(len(m)) / gamma - np.tril(C, -1))
+    return np.asarray(A) @ G, G, np.asarray(m) @ G
+
+
+def test_rosenbrock_index1_dae_conditions():
+    """Index-1 DAE conditions (Steinebach, BIT 63:27, 2023, Tables 3-4). Rodas5P is built to satisfy 18-40 and
+    45-47; GRK4T (Kaps & Rentrop 1979) has ODE order 4 but fails no. 18. A separate run on Steinebach's problem 1
+    with GRK4T measured order 1.97 against 3.92 on y' = y cos t (round 18 corpus notes)."""
+    import json
+    import pathlib
+
+    from physverify.butcher import check_rosenbrock, rosenbrock_dae_order
+    d = json.loads((pathlib.Path(__file__).parent / "data" / "rodas5p.json").read_text())
+    A, C = np.array(d["A"]), np.zeros((8, 8))
+    C[1:, :7] = np.array(d["C"])[1:]
+    m = np.r_[A[-1, :-1], 1.0]
+    al, G, b = _from_transformed(A, C, m, d["gamma"])
+    bh = (m - np.eye(8)[-1]) @ G
+    r = check_rosenbrock(al, G, b, claimed=5, embedded=bh, claimed_embedded=4, claimed_dae=5,
+                         claimed_dae_embedded=4, inexact_jacobian_dae=True)
+    assert r.status == PASS and "no. 18-40" in r.message and "45-47 hold" in r.message, r.message
+    r = check_rosenbrock(al, G, b, claimed=5, embedded=bh, claimed_embedded=4, claimed_dae_embedded=5)
+    assert r.status == FAIL and "DAE order 4" in r.message
+    al2 = al.copy(); al2[5, 2] += 1e-4  # one changed coefficient
+    assert rosenbrock_dae_order(al2, G, b) < 5
+
+    A = np.zeros((4, 4)); A[1, 0] = 2.0; A[2, :2] = A[3, :2] = [4.524708207373116, 4.163528788597648]
+    C = np.zeros((4, 4)); C[1, 0] = -5.071675338776316; C[2, :2] = [6.020152728650786, 0.1597506846727117]
+    C[3, :3] = [-1.856343618686113, -8.505380858179826, -2.084075136023187]
+    al, G, b = _from_transformed(A, C, [3.957503746640777, 4.624892388363313, 0.6174772638750108,
+                                        1.282612945269037], 0.231)
+    assert check_rosenbrock(al, G, b, claimed=4).status == PASS
+    r = check_rosenbrock(al, G, b, claimed=4, claimed_dae=4, label="GRK4T")
+    assert r.status == FAIL and "18 (" in r.message and "DAE order 2" in r.message, r.message
+    assert check_rosenbrock(al, G, b, claimed=4, inexact_jacobian_dae=True).status == FAIL
+    assert check_rosenbrock(al, G, b, claimed=4, claimed_dae=2).status == PASS
+    with pytest.raises(ValueError):
+        check_rosenbrock(al, G, b, claimed=4, claimed_dae=6)
+    with pytest.raises(ValueError):
+        check_rosenbrock(al, G, b, claimed=4, claimed_dae_embedded=3)
+    with pytest.raises(ValueError, match="singular"):
+        check_rosenbrock(al, 0 * G, b, claimed=1, claimed_dae=3)
