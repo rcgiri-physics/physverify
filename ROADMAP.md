@@ -22,16 +22,17 @@ Where physverify stands and what may come next. Nothing here is promised or sche
 | 0.9.0 | 2026-11-21 | checks from the Runge-Kutta table census: Rosenbrock and W-methods, IMEX coupling, dense output |
 | 0.9.1 | 2026-11-21 | fixes for checks that could report success when they should not |
 | 0.10.0 | 2026-11-30 | 2D and 3D heat checks, long-run energy drift, units, Monte Carlo order; declarative specs, compiled solvers, `mutate`; `scan` in CI; a correctness round and two audit rounds |
+| 0.12.0 | 2026-12-20 | index-1 DAE conditions for Rosenbrock methods, SSP coefficient, `check_time_grid`, checks for printed paper claims |
 | 0.11.0 | 2026-12-07 | residual audit, low-storage RK tables, contributed exact references; `physverify mcp` and six `scan --run` probes removed |
 
-## In 0.11.0
+## In 0.12.0
 
-Listed under 0.11.0 in the [changelog](CHANGELOG.md):
+Listed under 0.12.0 in the [changelog](CHANGELOG.md):
 
-- **New checks:** a residual audit (`physverify.residual`) for PDE solvers and physics-informed networks; `butcher.from_low_storage` for 2N-storage Runge-Kutta coefficients; `operators.check_boundary_normals`; per-part order claims in `check_additive`.
-- **Exact references from contributors:** Ornstein-Uhlenbeck mean and variance, pathwise geometric Brownian motion, Kepler orbit, driven damped oscillator, 1D wave equation.
-- **Clearer messages:** `check_order` when the error grows or reaches a plateau; `check_derivative` tells a finite-difference limit from a real mismatch.
-- **Removed:** `physverify mcp` (#123) and the six opt-in `scan --run` probes (#132), deprecated in 0.10.0 with no one reporting a use.
+- **Rosenbrock methods for DAEs:** `check_rosenbrock(..., claimed_dae=p)` checks the index-1 DAE order conditions (no. 18-40, Steinebach 2023) and Jax's inexact-Jacobian conditions 45-47.
+- **IMEX and SSP:** `ssp_coefficient` and `check_ssp`; `check_additive` covers pairs whose parts have different nodes.
+- **Checks for claims printed in papers:** splitting and composition order, multistep order and error constants, residuals of printed solutions, equilibria and their stability, root-finder order, `check_reproduction_number`.
+- **From contributors:** `check_time_grid` (#226).
 
 ## Open, in rough order
 
