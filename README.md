@@ -15,6 +15,8 @@ pip install physverify
 physverify demo
 ```
 
+With conda: `conda install -c conda-forge physverify`.
+
 The demo checks a correct damped-oscillator solver (all checks pass), then the same solver with the damping 10% too large. The broken one still gives a smooth, plausible curve, and every check fails:
 
 ![Error against step size: the correct solver follows the slope-2 line, the broken one levels off](https://raw.githubusercontent.com/rcgiri-physics/physverify/main/docs/images/convergence.svg)
